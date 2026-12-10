@@ -1,0 +1,274 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-10T00:13:07.000Z",
+  "extensions": [
+    {
+      "id": "emoji-picker",
+      "name": "Emoji Picker",
+      "description": "Adds a composer emoji button (and Alt+E shortcut) with search, categories, and recent history.",
+      "version": "1.0.0",
+      "author": "Kanad590",
+      "assets": {
+        "scripts": [
+          "assets/emoji-picker.js"
+        ]
+      },
+      "capabilities": [
+        "manifest-bundle"
+      ],
+      "lifecycle": {
+        "webui_restart_required": false,
+        "sidecar_start_required": false,
+        "native_host_start_required": false,
+        "native_host_autostart": "none"
+      },
+      "permissions": {
+        "webui_api": {
+          "read": [],
+          "write": []
+        },
+        "webui_navigation": false,
+        "dom": {
+          "owned": true,
+          "mutates_core_views": true
+        },
+        "storage": {
+          "owned": [
+            "hermes-webui-recent-emojis"
+          ],
+          "shared_webui_keys": []
+        },
+        "loopback_sidecar": false,
+        "native_host": false,
+        "filesystem": {
+          "arbitrary": false,
+          "serves_bundled_assets": true
+        },
+        "network_external": false
+      },
+      "entry_path": "extensions/emoji-picker/extension.json",
+      "runtime_manifest_path": "extensions/emoji-picker/manifest.json",
+      "download": "https://kanad590.github.io/hermes-webui-extensions/artifacts/emoji-picker-1.0.0.zip",
+      "sha256": "7df595475c8456e4f92e8122c1f231d60a15fe41b87a9b7182396744fb4d78df",
+      "artifact_size": 4749,
+      "published_at": "2026-12-10T00:13:07.000Z",
+      "file_count": 3,
+      "file_sha256": [
+        {
+          "path": "assets/emoji-picker.js",
+          "sha256": "5e3bb662733ca8e7c8c6b20d1e0d31896e0e18bc38efe0ea6e30bd5050dcc7ff"
+        },
+        {
+          "path": "extension.json",
+          "sha256": "793cd16536fe643d4d4900ca593342f0d491815e71d91c805bc5d988b25d887c"
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "d15b7c798f154e6d24e6e8ce5fdfd34c7c396ddb9526033857e6c3a5f9fd11b5"
+        }
+      ]
+    },
+    {
+      "id": "mcq-interactive",
+      "name": "Interactive MCQ Widget",
+      "description": "Renders clickable option buttons (A-E / ক-ঙ) and short-answer inputs for practice drills in Hermes WebUI replies.",
+      "version": "1.0.0",
+      "author": "Kanad590",
+      "assets": {
+        "scripts": [
+          "assets/mcq-interactive.js"
+        ]
+      },
+      "capabilities": [
+        "manifest-bundle"
+      ],
+      "lifecycle": {
+        "webui_restart_required": false,
+        "sidecar_start_required": false,
+        "native_host_start_required": false,
+        "native_host_autostart": "none"
+      },
+      "permissions": {
+        "webui_api": {
+          "read": [],
+          "write": []
+        },
+        "webui_navigation": false,
+        "dom": {
+          "owned": true,
+          "mutates_core_views": true
+        },
+        "storage": {
+          "owned": [],
+          "shared_webui_keys": []
+        },
+        "loopback_sidecar": false,
+        "native_host": false,
+        "filesystem": {
+          "arbitrary": false,
+          "serves_bundled_assets": true
+        },
+        "network_external": false
+      },
+      "entry_path": "extensions/mcq-interactive/extension.json",
+      "runtime_manifest_path": "extensions/mcq-interactive/manifest.json",
+      "download": "https://kanad590.github.io/hermes-webui-extensions/artifacts/mcq-interactive-1.0.0.zip",
+      "sha256": "2bdad2094a30d84f8f460b6bd2d2dc097f8f4e0a13b8849a58b8b3a667d53393",
+      "artifact_size": 7172,
+      "published_at": "2026-12-10T00:13:07.000Z",
+      "file_count": 3,
+      "file_sha256": [
+        {
+          "path": "assets/mcq-interactive.js",
+          "sha256": "ff608bacccd772cb1569c6ee50c9c4bb3a6d13ec778df79a71dba3a35f7bb0e6"
+        },
+        {
+          "path": "extension.json",
+          "sha256": "ac115adcc51bae3980f892b70ad13b522c6799f6ddc65baf2f2ffdb889741aed"
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "e10cdd90d901fa084a29fed8564469ea470e5352e9285117ca4b1fb7b07e7ffc"
+        }
+      ]
+    },
+    {
+      "id": "multi-slash",
+      "name": "Multi-Slash Composer",
+      "description": "Overrides _activeSlashCommandOffset so multiple /commands or @mentions + /commands work cleanly in one composer message.",
+      "version": "1.0.0",
+      "author": "Kanad590",
+      "assets": {
+        "scripts": [
+          "assets/multi-slash.js"
+        ]
+      },
+      "capabilities": [
+        "manifest-bundle"
+      ],
+      "lifecycle": {
+        "webui_restart_required": false,
+        "sidecar_start_required": false,
+        "native_host_start_required": false,
+        "native_host_autostart": "none"
+      },
+      "permissions": {
+        "webui_api": {
+          "read": [],
+          "write": []
+        },
+        "webui_navigation": false,
+        "dom": {
+          "owned": false,
+          "mutates_core_views": false
+        },
+        "storage": {
+          "owned": [],
+          "shared_webui_keys": []
+        },
+        "loopback_sidecar": false,
+        "native_host": false,
+        "filesystem": {
+          "arbitrary": false,
+          "serves_bundled_assets": true
+        },
+        "network_external": false
+      },
+      "entry_path": "extensions/multi-slash/extension.json",
+      "runtime_manifest_path": "extensions/multi-slash/manifest.json",
+      "download": "https://kanad590.github.io/hermes-webui-extensions/artifacts/multi-slash-1.0.0.zip",
+      "sha256": "2c5c845d52852423b414c5c3010c788d7c2d8801771967a58a78fde9c234b93b",
+      "artifact_size": 1286,
+      "published_at": "2026-12-10T00:13:07.000Z",
+      "file_count": 3,
+      "file_sha256": [
+        {
+          "path": "assets/multi-slash.js",
+          "sha256": "1cd490b7dd3b5c6c56c77f72c86383a7e15671645e6a5b3ebfb26b18d7aea59f"
+        },
+        {
+          "path": "extension.json",
+          "sha256": "cf2c2237f84f0aa9ed4990fa006e4b200dc112aed9142df7cf00ce7f2e4cf592"
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "6136ddd1f32fb3ba19549125b8827f5c4e54b6ae2e07499dcea9d38cc974ba4b"
+        }
+      ]
+    },
+    {
+      "id": "rohini-focus",
+      "name": "Rohini Focus",
+      "description": "Dual-mode (Rohini Vellum Light & Tapas Obsidian Dark) anti-AI-slop editorial focus skin with muted parchment/obsidian tones and a single gold focus anchor.",
+      "version": "1.0.0",
+      "author": "Kanad590",
+      "assets": {
+        "scripts": [
+          "assets/rohini-focus.js"
+        ],
+        "stylesheets": [
+          "assets/rohini-focus.css"
+        ]
+      },
+      "capabilities": [
+        "manifest-bundle"
+      ],
+      "lifecycle": {
+        "webui_restart_required": false,
+        "sidecar_start_required": false,
+        "native_host_start_required": false,
+        "native_host_autostart": "none"
+      },
+      "permissions": {
+        "webui_api": {
+          "read": [],
+          "write": []
+        },
+        "webui_navigation": false,
+        "dom": {
+          "owned": false,
+          "mutates_core_views": true
+        },
+        "storage": {
+          "owned": [],
+          "shared_webui_keys": [
+            "hermes-skin"
+          ]
+        },
+        "loopback_sidecar": false,
+        "native_host": false,
+        "filesystem": {
+          "arbitrary": false,
+          "serves_bundled_assets": true
+        },
+        "network_external": false,
+        "registers_skin": true
+      },
+      "entry_path": "extensions/rohini-focus/extension.json",
+      "runtime_manifest_path": "extensions/rohini-focus/manifest.json",
+      "download": "https://kanad590.github.io/hermes-webui-extensions/artifacts/rohini-focus-1.0.0.zip",
+      "sha256": "287e29688c64e5e6bceea314bb65ab3f2f2ec76295ae122c9d065eaa25cc3ae2",
+      "artifact_size": 3271,
+      "published_at": "2026-12-10T00:13:07.000Z",
+      "file_count": 4,
+      "file_sha256": [
+        {
+          "path": "assets/rohini-focus.css",
+          "sha256": "c6967b779be5d0396d28d4b552112f81b20a5214d354a326381906181c26e90b"
+        },
+        {
+          "path": "assets/rohini-focus.js",
+          "sha256": "e2951b38379e4d26cfd5bafbd267b4ef9bc928eb9335cfbf38c56837a12be350"
+        },
+        {
+          "path": "extension.json",
+          "sha256": "778c1373dfa362c71cd769929920154fe2d29a56c0b6e33bf55c2939a304ec33"
+        },
+        {
+          "path": "manifest.json",
+          "sha256": "fab23fb138f8bff471dc7f9f7a272a6ba8c6743d75a052bba45d22c3a3bc2a19"
+        }
+      ]
+    }
+  ]
+}

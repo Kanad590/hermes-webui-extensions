@@ -18,6 +18,74 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 PATCHES_DIR = REPO_ROOT / "patches"
 
 
+def patch_custom_extension_registry(webui_dir: Path) -> bool:
+    ext_py = webui_dir / "api" / "extensions.py"
+    text = ext_py.read_text(encoding="utf-8")
+    changed = False
+
+    hosts_old = '_REGISTRY_ALLOWED_DOWNLOAD_HOSTS = frozenset({"hermes-webui.github.io"})'
+    hosts_new = '_REGISTRY_ALLOWED_DOWNLOAD_HOSTS = frozenset({"hermes-webui.github.io", "kanad590.github.io"})'
+    if hosts_old in text:
+        text = text.replace(hosts_old, hosts_new, 1)
+        changed = True
+    elif '"kanad590.github.io"' not in text:
+        print("[warn] Could not update _REGISTRY_ALLOWED_DOWNLOAD_HOSTS in api/extensions.py", file=sys.stderr)
+        return False
+
+    reg_old = (
+        '            raw = opener.open(_REGISTRY_URL, timeout=10).read(2 * 1024 * 1024)\n'
+        '            data = json.loads(raw.decode("utf-8"))\n'
+        '            if isinstance(data, list):\n'
+        '                entries = data\n'
+        '            elif isinstance(data, dict):\n'
+        '                entries = data.get("extensions") or data.get("entries") or []\n'
+        '            else:\n'
+        '                entries = []\n'
+        '            if not isinstance(entries, list):\n'
+        '                entries = []'
+    )
+    reg_new = (
+        '            def _parse_reg(raw_bytes):\n'
+        '                data = json.loads(raw_bytes.decode("utf-8"))\n'
+        '                if isinstance(data, list):\n'
+        '                    return data\n'
+        '                if isinstance(data, dict):\n'
+        '                    val = data.get("extensions") or data.get("entries") or []\n'
+        '                    return val if isinstance(val, list) else []\n'
+        '                return []\n'
+        '            official_entries = _parse_reg(opener.open(_REGISTRY_URL, timeout=10).read(2 * 1024 * 1024))\n'
+        '            extra_urls = ["https://kanad590.github.io/hermes-webui-extensions/registry.json"]\n'
+        '            env_extra = os.environ.get("HERMES_WEBUI_EXTRA_REGISTRIES", "").strip()\n'
+        '            if env_extra:\n'
+        '                extra_urls.extend([u.strip() for u in env_extra.split(",") if u.strip()])\n'
+        '            extra_entries = []\n'
+        '            for extra_url in extra_urls:\n'
+        '                try:\n'
+        '                    extra_entries.extend(_parse_reg(opener.open(extra_url, timeout=8).read(2 * 1024 * 1024)))\n'
+        '                except Exception:\n'
+        '                    pass\n'
+        '            seen_ids = set()\n'
+        '            entries = []\n'
+        '            for item in extra_entries + official_entries:\n'
+        '                if isinstance(item, dict) and item.get("id") and item["id"] not in seen_ids:\n'
+        '                    seen_ids.add(item["id"])\n'
+        '                    entries.append(item)'
+    )
+    if "kanad590.github.io/hermes-webui-extensions/registry.json" not in text:
+        if reg_old not in text:
+            print("[warn] Could not patch get_extension_registry() in api/extensions.py", file=sys.stderr)
+            return False
+        text = text.replace(reg_old, reg_new, 1)
+        changed = True
+
+    if changed:
+        ext_py.write_text(text, encoding="utf-8")
+        print("[patched] api/extensions.py -> merged Kanad590 GitHub Pages extension registry")
+    else:
+        print("[ok] api/extensions.py already includes Kanad590 registry")
+    return True
+
+
 def patch_sarvam_v2(webui_dir: Path) -> bool:
     cfg = webui_dir / "api" / "config.py"
     text = cfg.read_text(encoding="utf-8")
@@ -156,6 +224,7 @@ def main() -> int:
     webui_dir = Path(args.webui_dir).expanduser().resolve()
 
     checks = [
+        patch_custom_extension_registry(webui_dir),
         patch_sarvam_v2(webui_dir),
         patch_index_mention_dropdown(webui_dir),
         patch_style_css(webui_dir),

@@ -11,9 +11,15 @@ Personal custom extensions and minimal upgrade-safe core patches for [hermes-web
 | **Interactive MCQ Widget** | `mcq-interactive` | Clickable `A–E` / `ক–ঙ` MCQ option cards, KaTeX support, and batch answer submission for exam prep | No (`0`) |
 | **Multi-Slash Composer** | `multi-slash` | Enables multiple `/command` tokens and `@mention` + `/command` combos in one composer message | No (`0`) |
 
-## Quick Install
+## Quick Install (From ANY Machine)
 
-Install/update all 4 extensions alongside existing Settings → Extensions packages:
+One-line SHA-256 verified install from GitHub Pages:
+
+```bash
+curl -sSL https://kanad590.github.io/hermes-webui-extensions/setup.sh | bash
+```
+
+Or install from a local clone:
 
 ```bash
 python3 scripts/install_extensions.py
@@ -22,7 +28,7 @@ systemctl --user restart hermes-webui.service
 
 ## Optional Core-Only Patches (`patches/` + `scripts/apply_core_patches.py`)
 
-Features that hook backend Python or core send/render flows (`api/config.py` Sarvam `/v2/models`, `@profile` / recent-chat mentions, and inline message feedback) live cleanly in `patches/` and can be reapplied idempotently after any upstream `hermes-webui` pull:
+Adds one-click Gallery integration (`kanad590.github.io` merged into **Settings → Extensions → Gallery**) plus backend/composer enhancements (`api/config.py` Sarvam `/v2/models`, `@profile` / recent-chat mentions, and inline message feedback) idempotently after any upstream `hermes-webui` pull:
 
 ```bash
 python3 scripts/apply_core_patches.py --webui-dir ~/Ai/hermes-webui
