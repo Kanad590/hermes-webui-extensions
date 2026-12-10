@@ -1,0 +1,49 @@
+{
+  "id": "rohini-focus",
+  "name": "Rohini Focus",
+  "description": "Dual-mode (Rohini Vellum Light & Tapas Obsidian Dark) anti-AI-slop editorial focus skin with muted parchment/obsidian tones and a single gold focus anchor.",
+  "version": "1.0.0",
+  "author": "Kanad590",
+  "assets": {
+    "scripts": [
+      "assets/rohini-focus.js"
+    ],
+    "stylesheets": [
+      "assets/rohini-focus.css"
+    ]
+  },
+  "capabilities": [
+    "manifest-bundle"
+  ],
+  "lifecycle": {
+    "webui_restart_required": false,
+    "sidecar_start_required": false,
+    "native_host_start_required": false,
+    "native_host_autostart": "none"
+  },
+  "permissions": {
+    "webui_api": {
+      "read": [],
+      "write": []
+    },
+    "webui_navigation": false,
+    "dom": {
+      "owned": false,
+      "mutates_core_views": true
+    },
+    "storage": {
+      "owned": [],
+      "shared_webui_keys": [
+        "hermes-skin"
+      ]
+    },
+    "loopback_sidecar": false,
+    "native_host": false,
+    "filesystem": {
+      "arbitrary": false,
+      "serves_bundled_assets": true
+    },
+    "network_external": false,
+    "registers_skin": true
+  }
+}

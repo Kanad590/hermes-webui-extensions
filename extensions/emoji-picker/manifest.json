@@ -1,0 +1,12 @@
+{
+  "extensions": [
+    {
+      "id": "emoji-picker",
+      "name": "Emoji Picker",
+      "description": "Quick composer emoji picker popover (Alt+E) with categories, keyword search, and local recent emojis.",
+      "scripts": [
+        "assets/emoji-picker.js"
+      ]
+    }
+  ]
+}

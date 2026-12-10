@@ -1,0 +1,81 @@
+/* ═══ ROHINI FOCUS — Anti-AI-Slop editorial focus skin (Light: Rohini Vellum, Dark: Tapas Obsidian) ═══ */
+:root[data-skin="rohini"]:not(.dark){
+  --bg:#F6F2E8;--sidebar:#EFE9DA;--border:#D9D0BD;--border2:rgba(30,27,22,0.16);
+  --text:#1E1B16;--muted:#665E50;--accent:#A86814;--blue:#2E6470;--gold:#A86814;--code-bg:#EDE6D6;
+  --surface:#E9E2D0;--topbar-bg:rgba(246,242,232,.98);--main-bg:rgba(246,242,232,.72);
+  --focus-ring:rgba(168,104,20,.35);--focus-glow:none;--focus-ring-strong:#1E1B16;
+  --input-bg:rgba(30,27,22,.025);--hover-bg:rgba(30,27,22,.045);
+  --strong:#12100C;--em:#4D463B;--code-text:#7E4B0A;--code-inline-bg:rgba(168,104,20,.08);--pre-text:#1E1B16;
+  --user-bubble:#EDE6D6;--user-bubble-text:#1E1B16;
+  --accent-hover:#8C540C;--accent-bg:rgba(168,104,20,.08);--accent-bg-strong:rgba(168,104,20,.15);--accent-text:#8C540C;
+  --error:#B44334;--success:#2D6A4F;--warning:#B7791F;--info:#A86814;--link:#8C540C;
+  --radius-sm:2px;--radius-md:4px;--radius-card:4px;--radius-lg:6px;
+  --surface-subtle:rgba(30,27,22,.025);--surface-subtle-hover:rgba(30,27,22,.05);
+  --border-subtle:rgba(30,27,22,.07);--border-muted:rgba(30,27,22,.12);
+}
+:root.dark[data-skin="rohini"]{
+  --bg:#151412;--sidebar:#1A1815;--border:#2D2923;--border2:rgba(234,226,211,0.14);
+  --text:#EAE2D3;--muted:#9B9283;--accent:#CFA052;--blue:#6FA3AE;--gold:#CFA052;--code-bg:#12110F;
+  --surface:#211E1A;--topbar-bg:rgba(21,20,18,.98);--main-bg:rgba(26,24,21,.60);
+  --focus-ring:rgba(207,160,82,.35);--focus-glow:none;--focus-ring-strong:#EAE2D3;
+  --input-bg:rgba(255,255,255,.025);--hover-bg:rgba(255,255,255,.045);
+  --strong:#F7F2E7;--em:#CFC5B4;--code-text:#E2BC7A;--code-inline-bg:rgba(207,160,82,.09);--pre-text:#EAE2D3;
+  --user-bubble:#211E1A;--user-bubble-text:#EAE2D3;
+  --accent-hover:#DFB66E;--accent-bg:rgba(207,160,82,.09);--accent-bg-strong:rgba(207,160,82,.16);--accent-text:#E2BC7A;
+  --error:#D67162;--success:#6EA882;--warning:#D4A14D;--info:#CFA052;--link:#E2BC7A;
+  --radius-sm:2px;--radius-md:4px;--radius-card:4px;--radius-lg:6px;
+  --surface-subtle:rgba(255,255,255,.02);--surface-subtle-hover:rgba(255,255,255,.045);
+  --border-subtle:rgba(255,255,255,.06);--border-muted:rgba(255,255,255,.11);
+}
+/* ── Rohini Focus: quiet anti-AI-slop chrome & single focus-anchor overrides ── */
+:root[data-skin="rohini"] .session-item.active{position:relative;background:var(--surface-subtle)!important;border:1px solid var(--border)!important;color:var(--text)!important;box-shadow:none!important;font-weight:500!important;}
+:root[data-skin="rohini"] .session-item.active::before{content:"";position:absolute;left:5px;top:9px;bottom:9px;width:2px;border-radius:999px;background:var(--accent);}
+:root[data-skin="rohini"] .session-item.active:has(.session-open-control:focus-visible){box-shadow:inset 0 0 0 2px var(--focus-ring-strong)!important;}
+:root[data-skin="rohini"] .profile-chip,
+:root[data-skin="rohini"] .model-chip,
+:root[data-skin="rohini"] .reasoning-chip,
+:root[data-skin="rohini"] .composer-workspace-chip,
+:root[data-skin="rohini"] .composer-profile-chip,
+:root[data-skin="rohini"] .composer-model-chip{color:var(--muted)!important;border-color:transparent!important;background:transparent!important;box-shadow:none!important;}
+:root[data-skin="rohini"] .profile-chip:hover,
+:root[data-skin="rohini"] .model-chip:hover,
+:root[data-skin="rohini"] .reasoning-chip:hover,
+:root[data-skin="rohini"] .composer-workspace-chip:hover,
+:root[data-skin="rohini"] .composer-profile-chip:hover,
+:root[data-skin="rohini"] .composer-model-chip:hover{color:var(--text)!important;background:var(--surface-subtle-hover)!important;border-color:var(--border)!important;}
+:root[data-skin="rohini"] .new-chat-btn,
+:root[data-skin="rohini"] button.send-btn:not(:disabled),
+:root[data-skin="rohini"] .btn.primary,
+:root[data-skin="rohini"] .app-dialog-btn.confirm{background:var(--accent)!important;border-color:var(--accent)!important;box-shadow:none!important;font-weight:600!important;}
+:root[data-skin="rohini"]:not(.dark) .new-chat-btn,
+:root[data-skin="rohini"]:not(.dark) button.send-btn:not(:disabled),
+:root[data-skin="rohini"]:not(.dark) .btn.primary,
+:root[data-skin="rohini"]:not(.dark) .app-dialog-btn.confirm{color:#FFFDF8!important;}
+:root.dark[data-skin="rohini"] .new-chat-btn,
+:root.dark[data-skin="rohini"] button.send-btn:not(:disabled),
+:root.dark[data-skin="rohini"] .btn.primary,
+:root.dark[data-skin="rohini"] .app-dialog-btn.confirm{color:#151412!important;}
+:root[data-skin="rohini"] .new-chat-btn:hover,
+:root[data-skin="rohini"] button.send-btn:not(:disabled):hover,
+:root[data-skin="rohini"] .btn.primary:hover{background:var(--accent-hover)!important;border-color:var(--accent-hover)!important;transform:none!important;box-shadow:none!important;}
+:root[data-skin="rohini"] button.send-btn:disabled{background:var(--surface-subtle)!important;border-color:var(--border)!important;color:var(--muted)!important;opacity:1!important;}
+:root[data-skin="rohini"] .tool-card{background:var(--surface-subtle)!important;border-color:var(--border)!important;box-shadow:none!important;}
+:root[data-skin="rohini"] .tool-card:hover{border-color:var(--border2)!important;}
+:root[data-skin="rohini"] .tool-card-running{background:var(--accent-bg)!important;border-color:var(--accent-bg-strong)!important;}
+:root[data-skin="rohini"] .tool-arg-key,
+:root[data-skin="rohini"] .tool-card-more,
+:root[data-skin="rohini"] .session-pin-indicator,
+:root[data-skin="rohini"] .msg-body a{color:var(--accent-text)!important;}
+:root[data-skin="rohini"] .tool-card-running-dot{background:var(--accent)!important;box-shadow:none!important;}
+:root[data-skin="rohini"] .composer-box:focus-within{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--focus-ring)!important;outline:none!important;}
+:root[data-skin="rohini"] .msg-row[data-role="user"] .msg-body{background:var(--user-bubble)!important;color:var(--user-bubble-text)!important;border:1px solid var(--border)!important;box-shadow:none!important;}
+:root[data-skin="rohini"] .logo,
+:root[data-skin="rohini"] .sidebar-header .logo{background:var(--surface)!important;color:var(--accent-text)!important;border:1px solid var(--border)!important;box-shadow:none!important;}
+:root[data-skin="rohini"] .empty-logo::before{display:none!important;}
+:root[data-skin="rohini"] .empty-state{background:none!important;}
+:root[data-skin="rohini"] .empty-logo .hm-g0{stop-color:var(--accent)!important;}
+:root[data-skin="rohini"] .empty-logo .hm-g1{stop-color:var(--muted)!important;}
+:root[data-skin="rohini"] ::-webkit-scrollbar-thumb{background:var(--border2)!important;border-radius:2px;}
+:root[data-skin="rohini"] ::selection{background:var(--accent-bg-strong);color:var(--strong);}
+:root[data-skin="rohini"] textarea#msg{scrollbar-width:none;overflow-y:auto;}
+:root[data-skin="rohini"] textarea#msg::-webkit-scrollbar{display:none;}

@@ -1,0 +1,12 @@
+{
+  "extensions": [
+    {
+      "id": "multi-slash",
+      "name": "Multi-Slash Composer",
+      "description": "Allows triggering multiple /slash commands in a single message by scanning backward for the active token.",
+      "scripts": [
+        "assets/multi-slash.js"
+      ]
+    }
+  ]
+}

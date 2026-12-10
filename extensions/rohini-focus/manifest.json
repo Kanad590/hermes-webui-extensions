@@ -1,0 +1,15 @@
+{
+  "extensions": [
+    {
+      "id": "rohini-focus",
+      "name": "Rohini Focus",
+      "description": "Dual-mode (Rohini Vellum Light & Tapas Obsidian Dark) anti-AI-slop editorial focus skin with warm muted parchment/obsidian contrast and zero neon clutter.",
+      "scripts": [
+        "assets/rohini-focus.js"
+      ],
+      "stylesheets": [
+        "assets/rohini-focus.css"
+      ]
+    }
+  ]
+}

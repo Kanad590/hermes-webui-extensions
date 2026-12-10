@@ -1,0 +1,43 @@
+{
+  "id": "multi-slash",
+  "name": "Multi-Slash Composer",
+  "description": "Overrides _activeSlashCommandOffset so multiple /commands or @mentions + /commands work cleanly in one composer message.",
+  "version": "1.0.0",
+  "author": "Kanad590",
+  "assets": {
+    "scripts": [
+      "assets/multi-slash.js"
+    ]
+  },
+  "capabilities": [
+    "manifest-bundle"
+  ],
+  "lifecycle": {
+    "webui_restart_required": false,
+    "sidecar_start_required": false,
+    "native_host_start_required": false,
+    "native_host_autostart": "none"
+  },
+  "permissions": {
+    "webui_api": {
+      "read": [],
+      "write": []
+    },
+    "webui_navigation": false,
+    "dom": {
+      "owned": false,
+      "mutates_core_views": false
+    },
+    "storage": {
+      "owned": [],
+      "shared_webui_keys": []
+    },
+    "loopback_sidecar": false,
+    "native_host": false,
+    "filesystem": {
+      "arbitrary": false,
+      "serves_bundled_assets": true
+    },
+    "network_external": false
+  }
+}
